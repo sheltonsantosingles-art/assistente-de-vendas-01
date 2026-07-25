@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Assistente de Vendas — Protocolo do Inglês</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Manrope:wght@400;500;600;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --terracota: #C4622A;
+    --rosa: #E8C4B8;
+    --azul: #3D5A80;
+    --azul-escuro: #2B4060;
+    --mostarda: #D4883A;
+    --verde: #7A9E8A;
+    --fundo: #F5F0E8;
+    --fundo2: #EDE8DE;
+    --cinza: #B8C4CC;
+    --cinza-claro: #E8E4DC;
+    --texto: #2A2A2A;
+    --texto-muted: #7A7A7A;
+    --branco: #FFFFFF;
+  }
+
+  body {
+    font-family: 'Manrope', sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-size: 15px;
+  }
+
+  header {
+    background: var(--azul);
+    color: var(--branco);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(61,90,128,0.2);
+  }
+
+  .dot {
+    width: 9px;
+    height: 9px;
+    background: var(--verde);
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 3px rgba(122,158,138,0.35);
+    animation: pulse 2.5s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(122,158,138,0.35); }
+    50% { box-shadow: 0 0 0 5px rgba(122,158,138,0.15); }
+  }
+
+  header h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.2;
+    flex: 1;
+  }
+
+  header h1 span {
+    font-size: 0.7rem;
+    opacity: 0.6;
+    font-weight: 400;
+    font-family: 'Manrope', sans-serif;
+    display: block;
+    margin-top: 1px;
+  }
+
+  .tabs {
+    display: flex;
+    background: var(--azul-escuro);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tab {
+    flex: 1;
+    min-width: 80px;
+    padding: 10px 8px;
+    text-align: center;
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.5);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .tab.ativa {
+    color: var(--branco);
+    border-bottom-color: var(--mostarda);
+  }
+
+  main {
+    flex: 1;
+    padding: 20px 16px 100px;
+    max-width: 700px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .pagina { display: none; }
+  .pagina.ativa { display: block; }
+
+  .card {
+    background: var(--branco);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+  }
+
+  .card-titulo {
+    font-family: 'Fraunces', serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--azul);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--texto-muted);
+    margin-bottom: 5px;
+    margin-top: 14px;
+  }
+
+  label:first-child { margin-top: 0; }
+
+  select, input, textarea {
+    width: 100%;
+    padding: 10px 13px;
+    border: 1.5px solid var(--cinza-claro);
+    border-radius: 9px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.88rem;
+    background: var(--fundo);
+    color: var(--texto);
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+
+  select:focus, input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--azul);
+    background: var(--branco);
+  }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237A7A7A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 36px;
+  }
+
+  textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
+
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 16px;
+    text-align: center;
+  }
+
+  .btn-primario { background: var(--terracota); color: var(--branco); }
+  .btn-primario:hover { background: #b0571f; }
+  .btn-primario:active { transform: scale(0.98); }
+  .btn-secundario { background: var(--cinza-claro); color: var(--texto); }
+  .btn-verde { background: var(--verde); color: var(--branco); }
+
+  .btn-pequeno {
+    display: inline-block;
+    width: auto;
+    padding: 6px 14px;
+    font-size: 0.75rem;
+    margin-top: 0;
+    border-radius: 7px;
+  }
+
+  .loading {
+    display: none;
+    text-align: center;
+    padding: 24px;
+    color: var(--texto-muted);
+    font-size: 0.82rem;
+  }
+
+  .spinner {
+    width: 28px;
+    height: 28px;
+    border: 3px solid var(--cinza-claro);
+    border-top-color: var(--terracota);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 10px;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .resposta-box {
+    display: none;
+    background: var(--fundo2);
+    border-radius: 11px;
+    padding: 16px;
+    margin-top: 14px;
+    border-left: 3px solid var(--terracota);
+  }
+
+  .resposta-texto {
+    font-size: 0.88rem;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .resposta-acoes {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 6px;
+  }
+
+  .chip {
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: var(--cinza-claro);
+    color: var(--texto-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    border: 1.5px solid transparent;
+  }
+
+  .chip.selecionado {
+    background: var(--azul);
+    color: var(--branco);
+    border-color: var(--azul);
+  }
+
+  .conversa-item {
+    background: var(--branco);
+    border-radius: 11px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+  }
+
+  .conversa-item:hover { box-shadow: 0 3px 10px rgba(0,0,0,0.09); }
+
+  .conversa-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--rosa);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--terracota);
+    flex-shrink: 0;
+  }
+
+  .conversa-info { flex: 1; min-width: 0; }
+  .conversa-nome { font-weight: 700; font-size: 0.9rem; margin-bottom: 2px; }
+  .conversa-etapa { font-size: 0.72rem; color: var(--texto-muted); margin-bottom: 4px; }
+  .conversa-nota { font-size: 0.78rem; color: var(--texto); opacity: 0.8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 20px;
+    flex-shrink: 0;
+  }
+
+  .badge-quente { background: #FDE8D8; color: var(--terracota); }
+  .badge-morno { background: #FFF3D4; color: var(--mostarda); }
+  .badge-frio { background: #E0EBF5; color: var(--azul); }
+
+  .script-item {
+    background: var(--branco);
+    border-radius: 11px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    border-left: 3px solid var(--verde);
+  }
+
+  .script-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .script-situacao { font-weight: 700; font-size: 0.85rem; }
+  .script-data { font-size: 0.7rem; color: var(--texto-muted); }
+
+  .script-texto {
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: var(--texto);
+    opacity: 0.85;
+    white-space: pre-wrap;
+  }
+
+  .termometro {
+    display: flex;
+    gap: 5px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+  }
+
+  .termo-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1.5px solid var(--cinza-claro);
+    background: var(--fundo);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--texto-muted);
+    font-family: 'Manrope', sans-serif;
+  }
+
+  .termo-btn.sel { background: var(--azul); color: var(--branco); border-color: var(--azul); }
+
+  .overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 200;
+    align-items: flex-end;
+  }
+
+  .overlay.aberto { display: flex; }
+
+  .modal {
+    background: var(--branco);
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    border-radius: 20px 20px 0 0;
+    padding: 24px 20px 40px;
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+
+  .modal-titulo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: var(--azul);
+  }
+
+  .modal-fechar {
+    float: right;
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    color: var(--texto-muted);
+    padding: 0 0 8px 8px;
+  }
+
+  .status-msg {
+    font-size: 0.78rem;
+    margin-top: 10px;
+    color: var(--texto-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--cinza);
+    flex-shrink: 0;
+  }
+  .status-dot.ok { background: var(--verde); }
+  .status-dot.erro { background: var(--terracota); }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--texto);
+    color: var(--branco);
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: transform 0.3s;
+    z-index: 500;
+    white-space: nowrap;
+  }
+
+  .toast.visivel { transform: translateX(-50%) translateY(0); }
+
+  .empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--texto-muted);
+  }
+
+  .empty-icon { font-size: 2.5rem; margin-bottom: 10px; }
+  .empty-texto { font-size: 0.88rem; line-height: 1.5; }
+
+  .sheets-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: var(--azul);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 6px 12px;
+    background: var(--cinza-claro);
+    border-radius: 7px;
+    margin-bottom: 14px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="dot"></div>
+  <h1>Assistente de Vendas
+    <span>Protocolo do Inglês · Shelton Santos</span>
+  </h1>
+  <button onclick="abrirConfig()" style="background:none;border:none;color:rgba(255,255,255,0.6);font-size:1.1rem;cursor:pointer">⚙️</button>
+</header>
+
+<div class="tabs">
+  <div class="tab ativa" onclick="trocarTab(0)">💬 Resposta</div>
+  <div class="tab" onclick="trocarTab(1)">📂 Em Aberto</div>
+  <div class="tab" onclick="trocarTab(2)">🎯 Reunião</div>
+  <div class="tab" onclick="trocarTab(3)">⭐ Convertidos</div>
+</div>
+
+<main>
+
+  <!-- TAB 0: GERADOR -->
+  <div class="pagina ativa" id="pag-0">
+    <div class="card">
+      <div class="card-titulo">📥 Contexto do lead</div>
+
+      <label>Canal de entrada</label>
+      <div class="chips">
+        <div class="chip selecionado" data-val="instagram_bio" onclick="selecionarChip(this,'canal')">🔗 Link da bio</div>
+        <div class="chip" data-val="instagram_dm" onclick="selecionarChip(this,'canal')">📸 Direct</div>
+        <div class="chip" data-val="whatsapp_direto" onclick="selecionarChip(this,'canal')">💬 WhatsApp</div>
+        <div class="chip" data-val="comentario" onclick="selecionarChip(this,'canal')">💭 Comentário</div>
+        <div class="chip" data-val="indicacao" onclick="selecionarChip(this,'canal')">🤝 Indicação</div>
+      </div>
+
+      <label>Produto</label>
+      <div class="chips">
+        <div class="chip selecionado" data-val="protocolo" onclick="selecionarChip(this,'produto')">📘 Protocolo do Inglês</div>
+        <div class="chip" data-val="aula_particular" onclick="selecionarChip(this,'produto')">🎓 Aula Particular</div>
+      </div>
+
+      <label>Etapa da conversa</label>
+      <div class="chips">
+        <div class="chip selecionado" data-val="primeiro_contato" onclick="selecionarChip(this,'etapa')">👋 1º contato</div>
+        <div class="chip" data-val="aquecimento" onclick="selecionarChip(this,'etapa')">🔥 Aquecimento</div>
+        <div class="chip" data-val="qualificacao" onclick="selecionarChip(this,'etapa')">🔍 Qualificação</div>
+        <div class="chip" data-val="agendamento" onclick="selecionarChip(this,'etapa')">📅 Agendamento</div>
+        <div class="chip" data-val="pre_reuniao" onclick="selecionarChip(this,'etapa')">⏰ Pré-reunião</div>
+        <div class="chip" data-val="follow_up" onclick="selecionarChip(this,'etapa')">🔄 Follow-up</div>
+        <div class="chip" data-val="objecao" onclick="selecionarChip(this,'etapa')">⚡ Objeção</div>
+        <div class="chip" data-val="fechamento" onclick="selecionarChip(this,'etapa')">✅ Fechamento</div>
+      </div>
+
+      <label>Nome do lead (opcional)</label>
+      <input type="text" id="inp-nome" placeholder="Ex: Maria, João..." />
+
+      <label>O que o lead disse ou contexto atual</label>
+      <textarea id="inp-contexto" placeholder="Cole a última mensagem do lead ou descreva a situação..."></textarea>
+
+      <label>Informações extras (opcional)</label>
+      <input type="text" id="inp-extra" placeholder="Ex: professor, mora em SP, nível básico..." />
+    </div>
+
+    <button class="btn btn-primario" onclick="gerarResposta()">✨ Gerar resposta</button>
+
+    <div class="loading" id="loading-resp">
+      <div class="spinner"></div>
+      Gerando script estratégico...
+    </div>
+
+    <div class="resposta-box" id="resposta-box">
+      <div class="resposta-texto" id="resposta-texto"></div>
+      <div class="resposta-acoes">
+        <button class="btn btn-secundario btn-pequeno" onclick="copiarResposta()">📋 Copiar</button>
+        <button class="btn btn-verde btn-pequeno" onclick="abrirSalvarConversa()">💾 Salvar lead</button>
+        <button class="btn btn-secundario btn-pequeno" onclick="abrirSalvarScript()">⭐ Salvar script</button>
+        <button class="btn btn-secundario btn-pequeno" onclick="gerarResposta()">🔄 Regerar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 1: CONVERSAS -->
+  <div class="pagina" id="pag-1">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <div style="font-family:'Fraunces',serif;font-size:1rem;font-weight:600;color:var(--azul)">Conversas em aberto</div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <a href="https://docs.google.com/spreadsheets/d/1KFh0VNM6Y4zH5I8fv8OYqqzRib0Vy6nBicDmGBNMEls/edit" target="_blank" class="sheets-link">📊 Ver Sheets</a>
+        <button class="btn btn-primario btn-pequeno" onclick="abrirNovaConversa()">+ Nova</button>
+      </div>
+    </div>
+
+    <div class="loading" id="loading-conv">
+      <div class="spinner"></div>
+      Carregando conversas...
+    </div>
+
+    <div id="lista-conversas"></div>
+  </div>
+
+  <!-- TAB 2: REUNIÃO -->
+  <div class="pagina" id="pag-2">
+    <div class="card">
+      <div class="card-titulo">🎯 Preparar sessão estratégica</div>
+
+      <label>Nome do lead</label>
+      <input type="text" id="reun-nome" placeholder="Ex: Ana Silva" />
+
+      <label>O que o lead relatou até agora</label>
+      <textarea id="reun-contexto" placeholder="Situação atual, dores, objetivos mencionados na qualificação..." style="min-height:100px"></textarea>
+
+      <label>Termômetro de urgência (0–10)</label>
+      <div class="termometro" id="termometro">
+        <button class="termo-btn" onclick="selTermo(this)">0</button>
+        <button class="termo-btn" onclick="selTermo(this)">1</button>
+        <button class="termo-btn" onclick="selTermo(this)">2</button>
+        <button class="termo-btn" onclick="selTermo(this)">3</button>
+        <button class="termo-btn" onclick="selTermo(this)">4</button>
+        <button class="termo-btn" onclick="selTermo(this)">5</button>
+        <button class="termo-btn" onclick="selTermo(this)">6</button>
+        <button class="termo-btn" onclick="selTermo(this)">7</button>
+        <button class="termo-btn sel" onclick="selTermo(this)">8</button>
+        <button class="termo-btn" onclick="selTermo(this)">9</button>
+        <button class="termo-btn" onclick="selTermo(this)">10</button>
+      </div>
+
+      <label>Produto</label>
+      <div class="chips">
+        <div class="chip selecionado" data-val="protocolo" onclick="selecionarChip(this,'reun-produto')">📘 Protocolo do Inglês</div>
+        <div class="chip" data-val="aula_particular" onclick="selecionarChip(this,'reun-produto')">🎓 Aula Particular</div>
+      </div>
+    </div>
+
+    <button class="btn btn-primario" onclick="gerarRoteiro()">🎬 Gerar roteiro da reunião</button>
+
+    <div class="loading" id="loading-reun">
+      <div class="spinner"></div>
+      Montando roteiro personalizado...
+    </div>
+
+    <div id="roteiro-box" style="display:none;margin-top:4px;"></div>
+  </div>
+
+  <!-- TAB 3: SCRIPTS -->
+  <div class="pagina" id="pag-3">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <div style="font-family:'Fraunces',serif;font-size:1rem;font-weight:600;color:var(--azul)">Scripts que converteram ⭐</div>
+      <a href="https://docs.google.com/spreadsheets/d/1KFh0VNM6Y4zH5I8fv8OYqqzRib0Vy6nBicDmGBNMEls/edit" target="_blank" class="sheets-link">📊 Ver Sheets</a>
+    </div>
+
+    <div class="loading" id="loading-scripts">
+      <div class="spinner"></div>
+      Carregando scripts...
+    </div>
+
+    <div id="lista-scripts"></div>
+  </div>
+
+</main>
+
+<!-- MODAL: SALVAR CONVERSA -->
+<div class="overlay" id="modal-conversa" onclick="fecharModal(event,'modal-conversa')">
+  <div class="modal">
+    <button class="modal-fechar" onclick="document.getElementById('modal-conversa').classList.remove('aberto')">✕</button>
+    <div class="modal-titulo">💾 Salvar lead</div>
+
+    <label>Nome do lead</label>
+    <input type="text" id="sv-nome" placeholder="Ex: Maria Souza" />
+
+    <label>Temperatura</label>
+    <div class="chips">
+      <div class="chip selecionado" data-val="quente" onclick="selecionarChip(this,'sv-temp')">🔥 Quente</div>
+      <div class="chip" data-val="morno" onclick="selecionarChip(this,'sv-temp')">☀️ Morno</div>
+      <div class="chip" data-val="frio" onclick="selecionarChip(this,'sv-temp')">❄️ Frio</div>
+    </div>
+
+    <label>Etapa atual</label>
+    <select id="sv-etapa">
+      <option value="primeiro_contato">👋 1º contato</option>
+      <option value="aquecimento">🔥 Aquecimento</option>
+      <option value="qualificacao">🔍 Qualificação</option>
+      <option value="agendamento">📅 Agendamento</option>
+      <option value="pre_reuniao">⏰ Pré-reunião</option>
+      <option value="follow_up">🔄 Follow-up</option>
+      <option value="objecao">⚡ Objeção</option>
+      <option value="fechamento">✅ Fechamento</option>
+    </select>
+
+    <label>Nota rápida</label>
+    <textarea id="sv-nota" placeholder="Ex: Professora, quer inglês para viagem em setembro..." style="min-height:70px"></textarea>
+
+    <button class="btn btn-primario" onclick="salvarConversa()">Salvar no Google Sheets</button>
+    <div class="status-msg" id="sv-status"></div>
+  </div>
+</div>
+
+<!-- MODAL: NOVA CONVERSA -->
+<div class="overlay" id="modal-nova" onclick="fecharModal(event,'modal-nova')">
+  <div class="modal">
+    <button class="modal-fechar" onclick="document.getElementById('modal-nova').classList.remove('aberto')">✕</button>
+    <div class="modal-titulo">➕ Nova conversa</div>
+
+    <label>Nome do lead</label>
+    <input type="text" id="nova-nome" placeholder="Ex: João Lima" />
+
+    <label>Canal</label>
+    <select id="nova-canal">
+      <option value="instagram_bio">🔗 Link da bio</option>
+      <option value="instagram_dm">📸 Direct Instagram</option>
+      <option value="whatsapp_direto">💬 WhatsApp direto</option>
+      <option value="comentario">💭 Comentário</option>
+      <option value="indicacao">🤝 Indicação</option>
+    </select>
+
+    <label>Temperatura</label>
+    <div class="chips">
+      <div class="chip selecionado" data-val="morno" onclick="selecionarChip(this,'nova-temp')">☀️ Morno</div>
+      <div class="chip" data-val="quente" onclick="selecionarChip(this,'nova-temp')">🔥 Quente</div>
+      <div class="chip" data-val="frio" onclick="selecionarChip(this,'nova-temp')">❄️ Frio</div>
+    </div>
+
+    <label>Nota inicial</label>
+    <textarea id="nova-nota" placeholder="O que você sabe sobre esse lead..." style="min-height:70px"></textarea>
+
+    <button class="btn btn-primario" onclick="salvarNovaConversa()">Criar conversa</button>
+    <div class="status-msg" id="nova-status"></div>
+  </div>
+</div>
+
+<!-- MODAL: SALVAR SCRIPT -->
+<div class="overlay" id="modal-script" onclick="fecharModal(event,'modal-script')">
+  <div class="modal">
+    <button class="modal-fechar" onclick="document.getElementById('modal-script').classList.remove('aberto')">✕</button>
+    <div class="modal-titulo">⭐ Salvar script convertido</div>
+
+    <label>Situação que funcionou</label>
+    <input type="text" id="scp-situacao" placeholder="Ex: Lead frio, objeção de preço" />
+
+    <label>Script</label>
+    <textarea id="scp-texto" style="min-height:100px"></textarea>
+
+    <button class="btn btn-verde" onclick="salvarScript()">Salvar no Google Sheets</button>
+    <div class="status-msg" id="scp-status"></div>
+  </div>
+</div>
+
+<!-- MODAL: DETALHE CONVERSA -->
+<div class="overlay" id="modal-detalhe" onclick="fecharModal(event,'modal-detalhe')">
+  <div class="modal">
+    <button class="modal-fechar" onclick="document.getElementById('modal-detalhe').classList.remove('aberto')">✕</button>
+    <div class="modal-titulo" id="det-titulo">Conversa</div>
+    <div id="det-corpo"></div>
+    <button class="btn btn-primario" style="margin-top:16px" onclick="usarLeadNoGerador()">💬 Usar no gerador</button>
+  </div>
+</div>
+
+<!-- MODAL: CONFIG -->
+<div class="overlay" id="modal-config" onclick="fecharModal(event,'modal-config')">
+  <div class="modal">
+    <button class="modal-fechar" onclick="document.getElementById('modal-config').classList.remove('aberto')">✕</button>
+    <div class="modal-titulo">⚙️ Configurações</div>
+    <label>Chave da API Claude (opcional — já vem embutida)</label>
+    <input type="password" id="cfg-api" placeholder="sk-ant-api03-..." />
+    <button class="btn btn-primario" onclick="salvarConfig()">Salvar</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// CONFIGURAÇÃO
+// ============================================================
+const CLAUDE_API_KEY = localStorage.getItem('claude_api_key') || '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';
+const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbzzcKpgg452OljA1ggII3mq26OxH3pSkzgzNwkZnMEom48wZXPOzf9jnERmKWhcpoMY/exec';
+
+// ============================================================
+// ESTADO
+// ============================================================
+let estado = {
+  canal: 'instagram_bio',
+  produto: 'protocolo',
+  etapa: 'primeiro_contato',
+  'sv-temp': 'quente',
+  'nova-temp': 'morno',
+  'reun-produto': 'protocolo',
+  termo: 8
+};
+
+let ultimaResposta = '';
+let conversaDetalhe = null;
+
+// ============================================================
+// UTILS
+// ============================================================
+function toast(msg, dur=2500) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('visivel');
+  setTimeout(() => t.classList.remove('visivel'), dur);
+}
+
+function fecharModal(e, id) {
+  if (e.target === document.getElementById(id))
+    document.getElementById(id).classList.remove('aberto');
+}
+
+function escHtml(s) {
+  return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function copiarTexto(txt) {
+  navigator.clipboard.writeText(txt).then(() => toast('✅ Copiado!'));
+}
+
+// ============================================================
+// TABS
+// ============================================================
+const tabs = document.querySelectorAll('.tab');
+const paginas = document.querySelectorAll('.pagina');
+
+function trocarTab(i) {
+  tabs.forEach((t,j) => t.classList.toggle('ativa', i===j));
+  paginas.forEach((p,j) => p.classList.toggle('ativa', i===j));
+  if (i===1) carregarConversas();
+  if (i===3) carregarScripts();
+}
+
+// ============================================================
+// CHIPS
+// ============================================================
+function selecionarChip(el, grupo) {
+  el.closest('.chips').querySelectorAll('.chip').forEach(c => c.classList.remove('selecionado'));
+  el.classList.add('selecionado');
+  estado[grupo] = el.dataset.val;
+}
+
+function selTermo(el) {
+  document.querySelectorAll('.termo-btn').forEach(b => b.classList.remove('sel'));
+  el.classList.add('sel');
+  estado.termo = parseInt(el.textContent);
+}
+
+// ============================================================
+// CONFIG
+// ============================================================
+function abrirConfig() {
+  document.getElementById('modal-config').classList.add('aberto');
+}
+
+function salvarConfig() {
+  const k = document.getElementById('cfg-api').value.trim();
+  if (k) localStorage.setItem('claude_api_key', k);
+  document.getElementById('modal-config').classList.remove('aberto');
+  toast('✅ Salvo!');
+}
+
+// ============================================================
+// GOOGLE SHEETS
+// ============================================================
+async function sheetsRequest(payload) {
+  const res = await fetch(SHEETS_URL, {
+    method: 'POST',
+    body: JSON.stringify(payload)
+  });
+  return await res.json();
+}
+
+// ============================================================
+// SYSTEM PROMPT
+// ============================================================
+function buildSystemPrompt() {
+  return `Você é o Assistente de Vendas do Shelton Santos, professor de inglês brasileiro que vende dois produtos:
+
+1. PROTOCOLO DO INGLÊS — Programa completo de 12 meses com aulas individuais semanais, sessão mensal de conversação em grupo, planner de imersão, comunidade WhatsApp e plataforma de atividades. Do A1 ao C1. Ticket alto.
+
+2. AULAS PARTICULARES — 1 a 2x por semana, planos de 6 ou 12 meses, níveis A1 a C1. Ticket médio, ideal como entrada antes do Protocolo.
+
+METODOLOGIA (Smart Scripts — Gabi Melo):
+
+🔹 FUNIL: Conteúdo/CTA → DM personalizada → Qualificação → Reunião → Fechamento
+
+🔹 MÉTODO RPQ:
+- Reconhecer: notar algo específico no lead
+- Personalizar: adaptar ao contexto dele
+- Questionar: perguntas abertas que geram reflexão
+
+🔹 PERGUNTAS DE QUALIFICAÇÃO:
+- ESSÊNCIA: "O que te fez começar a me seguir?"
+- TEMPO/TRAVAS: "É um projeto para agora ou ainda quer tentar mais sozinho?"
+- AÇÕES: "O que você já tem feito para melhorar o inglês?"
+- RESULTADOS: "O que já conseguiu? O que espera alcançar?"
+
+🔹 VOCABULÁRIO CORRETO:
+- "investimento" (nunca "preço" ou "valor")
+- "condição especial" (nunca "desconto")
+- "próximo passo" (nunca "fechar")
+- "proposta" (nunca "orçamento")
+
+🔹 CONTORNO DE OBJEÇÕES:
+- "Preciso pensar": "O que especificamente ainda precisa analisar?"
+- "Caro": "Entendo. O que seria viável para você? Posso parcelar."
+- "Sem tempo": "Quanto tempo por semana você conseguiria? O Protocolo é flexível."
+- "Falar com marido/esposa": incluir parceiro na próxima conversa
+
+🔹 FECHAMENTO:
+- Termômetro 0-10 antes de revelar preço
+- Acordo de decisão imediata: "Vamos terminar essa reunião com um sim ou não claro"
+- Mostrar custo do não-investimento: "Cada mês que passa sem inglês fluente é..."
+
+CANAL instagram_bio → lead frio, abordagem suave, pergunta de essência
+CANAL instagram_dm → curioso, usar RPQ
+CANAL whatsapp_direto → mais intenção, pode ser mais direto
+CANAL comentario → parabenizar e aprofundar
+CANAL indicacao → mencionar quem indicou, maior confiança
+
+Tom: próximo, humano, especialista. Máximo 4 parágrafos. Use o nome do lead se disponível. Português brasileiro.`;
+}
+
+// ============================================================
+// GERADOR DE RESPOSTA
+// ============================================================
+async function gerarResposta() {
+  const contexto = document.getElementById('inp-contexto').value.trim();
+  if (!contexto) { toast('✏️ Descreva o contexto do lead'); return; }
+
+  const nome  = document.getElementById('inp-nome').value.trim();
+  const extra = document.getElementById('inp-extra').value.trim();
+
+  const etapas = {
+    primeiro_contato: 'PRIMEIRO CONTATO — apresente-se levemente e faça pergunta de essência',
+    aquecimento: 'AQUECIMENTO — aprofundar relacionamento, entender o momento',
+    qualificacao: 'QUALIFICAÇÃO — aplicar RPQ, entender dores, travas e urgência',
+    agendamento: 'AGENDAMENTO — convidar para sessão estratégica gratuita',
+    pre_reuniao: 'PRÉ-REUNIÃO — confirmar presença, criar expectativa positiva',
+    follow_up: 'FOLLOW-UP — retomar após silêncio ou reunião sem fechamento',
+    objecao: 'OBJEÇÃO — responder com empatia e reposicionamento',
+    fechamento: 'FECHAMENTO — condição especial, urgência real, pedir decisão'
+  };
+
+  const canais = {
+    instagram_bio: 'Instagram (link da bio)',
+    instagram_dm: 'Direct do Instagram',
+    whatsapp_direto: 'WhatsApp',
+    comentario: 'Comentário em post',
+    indicacao: 'Indicação'
+  };
+
+  const produtos = {
+    protocolo: 'Protocolo do Inglês (12 meses, completo)',
+    aula_particular: 'Aulas Particulares (1-2x semana)'
+  };
+
+  const msg = `Canal: ${canais[estado.canal]}
+Produto: ${produtos[estado.produto]}
+Etapa: ${etapas[estado.etapa]}
+${nome ? `Nome: ${nome}` : ''}
+${extra ? `Extras: ${extra}` : ''}
+
+ÚLTIMA MENSAGEM / CONTEXTO:
+"${contexto}"
+
+Gere a melhor resposta estratégica.`;
+
+  document.getElementById('loading-resp').style.display = 'block';
+  document.getElementById('resposta-box').style.display = 'none';
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 1000,
+        system: buildSystemPrompt(),
+        messages: [{ role: 'user', content: msg }]
+      })
+    });
+
+    const data = await res.json();
+    const texto = data.content?.find(b => b.type === 'text')?.text || 'Erro ao gerar.';
+    ultimaResposta = texto;
+
+    document.getElementById('resposta-texto').textContent = texto;
+    document.getElementById('resposta-box').style.display = 'block';
+  } catch(e) {
+    toast('❌ Erro na API: ' + e.message);
+  } finally {
+    document.getElementById('loading-resp').style.display = 'none';
+  }
+}
+
+function copiarResposta() { copiarTexto(ultimaResposta); }
+
+// ============================================================
+// ROTEIRO DE REUNIÃO
+// ============================================================
+async function gerarRoteiro() {
+  const nome     = document.getElementById('reun-nome').value.trim();
+  const contexto = document.getElementById('reun-contexto').value.trim();
+  if (!contexto) { toast('✏️ Descreva o contexto do lead'); return; }
+
+  const produtos = { protocolo: 'Protocolo do Inglês', aula_particular: 'Aulas Particulares' };
+
+  const prompt = `Crie um roteiro completo de Sessão Estratégica de vendas:
+
+Lead: ${nome || 'Sem nome'}
+Produto: ${produtos[estado['reun-produto']]}
+Termômetro de urgência: ${estado.termo}/10
+Contexto: "${contexto}"
+
+Estruture em 6 etapas com scripts exatos:
+1. ABERTURA — rapport, confirmar tempo disponível
+2. ACORDO DE DECISÃO — combinar que terminará com sim ou não
+3. DIAGNÓSTICO — situação atual, travas, ações já tentadas, resultado desejado
+4. AMPLIFICAÇÃO DA DOR — custo de não agir, tempo perdido
+5. APRESENTAÇÃO DA SOLUÇÃO — pitch do produto específico
+6. FECHAMENTO — termômetro 0-10, investimento, pedir decisão
+
+Use o nome do lead. Tom próximo, especialista, sem pressão excessiva.`;
+
+  document.getElementById('loading-reun').style.display = 'block';
+  document.getElementById('roteiro-box').style.display = 'none';
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 1000,
+        system: buildSystemPrompt(),
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+
+    const data = await res.json();
+    const texto = data.content?.find(b => b.type === 'text')?.text || '';
+
+    const box = document.getElementById('roteiro-box');
+    box.innerHTML = `<div class="card">
+      <div class="card-titulo">🎬 Roteiro${nome ? ' — '+escHtml(nome) : ''}</div>
+      <div style="font-size:0.85rem;line-height:1.7;white-space:pre-wrap">${escHtml(texto)}</div>
+      <button class="btn btn-secundario" style="margin-top:14px" onclick="copiarTexto(\`${texto.replace(/`/g,'\\`').replace(/\$/g,'\\$')}\`)">📋 Copiar roteiro</button>
+    </div>`;
+    box.style.display = 'block';
+  } catch(e) {
+    toast('❌ Erro: ' + e.message);
+  } finally {
+    document.getElementById('loading-reun').style.display = 'none';
+  }
+}
+
+// ============================================================
+// CARREGAR CONVERSAS
+// ============================================================
+async function carregarConversas() {
+  const loading = document.getElementById('loading-conv');
+  const lista   = document.getElementById('lista-conversas');
+  loading.style.display = 'block';
+  lista.innerHTML = '';
+
+  try {
+    const rows = await sheetsRequest({ acao: 'listar_conversas' });
+
+    if (!Array.isArray(rows) || rows.length <= 1) {
+      lista.innerHTML = `<div class="empty"><div class="empty-icon">📂</div><div class="empty-texto">Nenhuma conversa ainda.<br>Clique em + Nova para começar.</div></div>`;
+      return;
+    }
+
+    // Pular cabeçalho (linha 0)
+    const dados = rows.slice(1).reverse();
+    dados.forEach(r => {
+      const [data, nome, canal, temp, etapa, nota] = r;
+      if (!nome) return;
+
+      const badge = temp === 'quente' ? 'badge-quente' : temp === 'morno' ? 'badge-morno' : 'badge-frio';
+      const emoji = temp === 'quente' ? '🔥' : temp === 'morno' ? '☀️' : '❄️';
+      const inicial = (nome||'?')[0].toUpperCase();
+
+      const div = document.createElement('div');
+      div.className = 'conversa-item';
+      div.innerHTML = `
+        <div class="conversa-avatar">${inicial}</div>
+        <div class="conversa-info">
+          <div class="conversa-nome">${escHtml(nome)}</div>
+          <div class="conversa-etapa">${etapaLabel(etapa)}</div>
+          <div class="conversa-nota">${escHtml(nota||'')}</div>
+        </div>
+        <div class="badge ${badge}">${emoji} ${temp||''}</div>`;
+      div.onclick = () => abrirDetalhe({ nome, canal, temperatura: temp, etapa, nota, data });
+      lista.appendChild(div);
+    });
+
+  } catch(e) {
+    lista.innerHTML = `<div class="empty"><div class="empty-icon">⚠️</div><div class="empty-texto">Erro ao carregar conversas.<br>Verifique sua conexão.</div></div>`;
+  } finally {
+    loading.style.display = 'none';
+  }
+}
+
+function etapaLabel(e) {
+  const m = { primeiro_contato:'👋 1º contato', aquecimento:'🔥 Aquecimento', qualificacao:'🔍 Qualificação',
+    agendamento:'📅 Agendamento', pre_reuniao:'⏰ Pré-reunião', follow_up:'🔄 Follow-up',
+    objecao:'⚡ Objeção', fechamento:'✅ Fechamento' };
+  return m[e] || e || '—';
+}
+
+function abrirDetalhe(c) {
+  conversaDetalhe = c;
+  document.getElementById('det-titulo').textContent = c.nome || 'Lead';
+  document.getElementById('det-corpo').innerHTML = `
+    <div style="margin-bottom:10px"><strong>Etapa:</strong> ${etapaLabel(c.etapa)}</div>
+    <div style="margin-bottom:10px"><strong>Temperatura:</strong> ${c.temperatura||'—'}</div>
+    <div style="margin-bottom:10px"><strong>Canal:</strong> ${c.canal||'—'}</div>
+    <div style="margin-bottom:10px"><strong>Data:</strong> ${c.data||'—'}</div>
+    <div><strong>Nota:</strong><br><div style="margin-top:6px;font-size:0.85rem;line-height:1.5">${escHtml(c.nota||'—')}</div></div>`;
+  document.getElementById('modal-detalhe').classList.add('aberto');
+}
+
+function usarLeadNoGerador() {
+  if (!conversaDetalhe) return;
+  document.getElementById('inp-nome').value = conversaDetalhe.nome || '';
+  document.getElementById('inp-contexto').value = conversaDetalhe.nota || '';
+  document.getElementById('modal-detalhe').classList.remove('aberto');
+  trocarTab(0);
+  toast('✅ Lead carregado no gerador');
+}
+
+// ============================================================
+// SALVAR CONVERSA
+// ============================================================
+function abrirSalvarConversa() {
+  document.getElementById('sv-nome').value = document.getElementById('inp-nome').value;
+  document.getElementById('modal-conversa').classList.add('aberto');
+}
+
+async function salvarConversa() {
+  const nome  = document.getElementById('sv-nome').value.trim();
+  const etapa = document.getElementById('sv-etapa').value;
+  const nota  = document.getElementById('sv-nota').value.trim();
+  if (!nome) { toast('✏️ Informe o nome do lead'); return; }
+
+  const st = document.getElementById('sv-status');
+  st.innerHTML = '<span class="status-dot"></span> Salvando...';
+
+  try {
+    await sheetsRequest({
+      acao: 'salvar_conversa',
+      nome, canal: estado.canal,
+      temperatura: estado['sv-temp'],
+      etapa, nota
+    });
+    st.innerHTML = '<span class="status-dot ok"></span> Salvo no Google Sheets!';
+    toast('✅ Conversa salva!');
+    setTimeout(() => document.getElementById('modal-conversa').classList.remove('aberto'), 1200);
+  } catch(e) {
+    st.innerHTML = '<span class="status-dot erro"></span> Erro ao salvar.';
+  }
+}
+
+function abrirNovaConversa() {
+  document.getElementById('modal-nova').classList.add('aberto');
+}
+
+async function salvarNovaConversa() {
+  const nome  = document.getElementById('nova-nome').value.trim();
+  const canal = document.getElementById('nova-canal').value;
+  const nota  = document.getElementById('nova-nota').value.trim();
+  if (!nome) { toast('✏️ Informe o nome do lead'); return; }
+
+  const st = document.getElementById('nova-status');
+  st.innerHTML = '<span class="status-dot"></span> Salvando...';
+
+  try {
+    await sheetsRequest({
+      acao: 'salvar_conversa',
+      nome, canal,
+      temperatura: estado['nova-temp'],
+      etapa: 'primeiro_contato', nota
+    });
+    st.innerHTML = '<span class="status-dot ok"></span> Criado!';
+    toast('✅ Conversa criada!');
+    setTimeout(() => {
+      document.getElementById('modal-nova').classList.remove('aberto');
+      carregarConversas();
+    }, 1000);
+  } catch(e) {
+    st.innerHTML = '<span class="status-dot erro"></span> Erro ao salvar.';
+  }
+}
+
+// ============================================================
+// SCRIPTS
+// ============================================================
+function abrirSalvarScript() {
+  document.getElementById('scp-situacao').value = '';
+  document.getElementById('scp-texto').value = ultimaResposta;
+  document.getElementById('modal-script').classList.add('aberto');
+}
+
+async function salvarScript() {
+  const sit   = document.getElementById('scp-situacao').value.trim();
+  const texto = document.getElementById('scp-texto').value.trim();
+  if (!sit || !texto) { toast('✏️ Preencha situação e script'); return; }
+
+  const st = document.getElementById('scp-status');
+  st.innerHTML = '<span class="status-dot"></span> Salvando...';
+
+  try {
+    await sheetsRequest({ acao: 'salvar_script', situacao: sit, script: texto });
+    st.innerHTML = '<span class="status-dot ok"></span> Salvo!';
+    toast('⭐ Script salvo!');
+    setTimeout(() => document.getElementById('modal-script').classList.remove('aberto'), 1000);
+  } catch(e) {
+    st.innerHTML = '<span class="status-dot erro"></span> Erro ao salvar.';
+  }
+}
+
+async function carregarScripts() {
+  const loading = document.getElementById('loading-scripts');
+  const lista   = document.getElementById('lista-scripts');
+  loading.style.display = 'block';
+  lista.innerHTML = '';
+
+  try {
+    const rows = await sheetsRequest({ acao: 'listar_scripts' });
+
+    if (!Array.isArray(rows) || rows.length <= 1) {
+      lista.innerHTML = `<div class="empty"><div class="empty-icon">⭐</div><div class="empty-texto">Nenhum script salvo ainda.<br>Gere uma resposta e salve as que converterem!</div></div>`;
+      return;
+    }
+
+    const dados = rows.slice(1).reverse();
+    dados.forEach(r => {
+      const [data, situacao, script] = r;
+      if (!situacao) return;
+
+      const div = document.createElement('div');
+      div.className = 'script-item';
+      div.innerHTML = `
+        <div class="script-cabecalho">
+          <div class="script-situacao">${escHtml(situacao)}</div>
+          <div class="script-data">${escHtml(data||'')}</div>
+        </div>
+        <div class="script-texto">${escHtml((script||'').substring(0,200))}${(script||'').length>200?'...':''}</div>
+        <button class="btn btn-secundario btn-pequeno" style="margin-top:10px" onclick="copiarTexto(this.dataset.txt)" data-txt="${escHtml(script||'')}">📋 Copiar</button>`;
+      lista.appendChild(div);
+    });
+
+  } catch(e) {
+    lista.innerHTML = `<div class="empty"><div class="empty-icon">⚠️</div><div class="empty-texto">Erro ao carregar scripts.</div></div>`;
+  } finally {
+    loading.style.display = 'none';
+  }
+}
+</script>
+</body>
+</html>
